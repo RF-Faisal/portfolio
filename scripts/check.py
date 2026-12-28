@@ -12,6 +12,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = set()
         self.refs = []
+        self.panels = []
         self.h1 = 0
         self.main = 0
         self.feed(content)
@@ -19,6 +20,9 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         ident = attrs.get("id")
+        classes = attrs.get("class", "").split()
+        if "panel" in classes:
+            self.panels.append(ident)
         if ident:
             assert ident not in self.ids, f"Duplicate ID: {ident}"
             self.ids.add(ident)
@@ -40,6 +44,17 @@ for path in PAGES:
     assert 'rel="canonical"' in content
     page = Page(content)
     assert page.main == 1 and page.h1 >= 1, f"Missing main heading in {path}"
+    assert page.panels, f"Missing section panels in {path}"
+    assert "health ai" not in content.lower()
+    if path in ("", "about/"):
+        assert "Away from the lab" not in content and 'data-caption=""' in content
+        assert "wearable health sensing" in content and content.lower().count("wearable") == 1
+        assert "Top 0.3%" in content and {"patent", "poc"} <= page.ids
+    if path == "achievements/":
+        assert [key for key in page.panels if key][:4] == ["urc", "ukras", "arc", "icpc"]
+        assert "Top 0.3%" in content
+    if path == "projects/":
+        assert [key for key in page.panels if key][:4] == ["rover", "uvc", "assistive", "thesis"]
     parsed[path] = page
 
 checks = 0

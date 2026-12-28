@@ -3,77 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research in autonomous robotics, UVC-PURGE, assistive robot navigation, thoracic disease classification and wearable health software.">
+  <meta name="description" content="Rover autonomy, UVC-PURGE, assistive robot navigation, a chest X-ray thesis and engineering work at Samsung R&amp;D.">
   <meta name="theme-color" content="#f8f7f3">
   <link rel="canonical" href="https://rf-faisal.github.io/portfolio/projects/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research &amp; projects | M Rayhan Ferdous Faisal">
-  <meta property="og:description" content="Research in autonomous robotics, UVC-PURGE, assistive robot navigation, thoracic disease classification and wearable health software.">
+  <meta property="og:description" content="Rover autonomy, UVC-PURGE, assistive robot navigation, a chest X-ray thesis and engineering work at Samsung R&amp;D.">
   <meta property="og:url" content="https://rf-faisal.github.io/portfolio/projects/">
   <meta property="og:image" content="https://rf-faisal.github.io/portfolio/assets/images/profile.jpg">
   <title>Research &amp; projects | M Rayhan Ferdous Faisal</title>
   <link rel="icon" href="../assets/images/profile.jpg">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261228">
-  <script src="../assets/js/main.js?v=20261228" defer></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261229e">
+  <script src="../assets/js/main.js?v=20261229e" defer></script>
 </head>
-<body>
+<body class="page-projects">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../"><span class="monogram">RF<span>.</span></span><span class="brand-name">Rayhan Faisal</span></a>
-      <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../"><span class="monogram">RF</span><span class="brand-name">Rayhan Faisal</span></a>
+      <button type="button" hidden class="menu" aria-controls="sections" aria-expanded="false">Menu</button>
+      <nav class="nav" id="sections" aria-label="Main navigation">
         <a href="../">About</a>
 <a href="../projects/" aria-current="page">Research</a>
 <a href="../publications/">Publications</a>
 <a href="../resume/">CV</a>
-<a href="../achievements/">Honors</a>
-<a href="../leadership/">Service</a>
+<a href="../achievements/">Achievements</a>
+<a href="../leadership/">Leadership</a>
 <a href="../contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main class="container" id="main">
-    <section class="page-intro"><h1>Research &amp; projects</h1><p class="intro-copy">My work spans autonomous systems, medical and assistive robotics, medical imaging and production wearable health software. Each project distinguishes my own work from the team's broader outcomes.</p></section>
-    <nav class="jump-nav" aria-label="Jump to a project"><a class="" href="#rover">Rover autonomy</a><a class="" href="#uvc">UVC-PURGE</a><a class="" href="#thesis">Thoracic disease</a><a class="" href="#assistive">Assistive robot</a><a class="" href="#health">Health systems</a></nav>
-    <article class="research-case" id="rover">
-      <div class="case-top"><div><span class="kicker">Autonomous systems · 2021–2023</span><h2>Mongol Barota Mars Rover</h2><p class="case-summary">A student rover developed to navigate simulated Martian terrain, combining autonomous navigation with manual operation.</p></div><dl class="fact-list"><div><dt>Role</dt><dd>Electrical &amp; software subteams; later autonomy lead</dd></div><div><dt>Team results</dt><dd>URC 2021 global champion; ARC 2022 third place</dd></div><div><dt>Platform</dt><dd>ROS Navigation Stack</dd></div></dl></div>
-      <figure class="case-figure"><img class="" src="../assets/images/achievements/mongol_barota.jpg" alt="MIST Mongol Barota team at University Rover Challenge 2021" loading="lazy" decoding="async"><figcaption>MIST Mongol Barota team at University Rover Challenge 2021</figcaption></figure>
-      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>Worked on Li-Po power distribution, voltage conversion and protection circuitry before moving to software.</li><li>Integrated GPS, IMU, LiDAR and ZED2 RGB-D sensing for EKF-based localization and SLAM.</li><li>Worked on waypoint navigation, global and local planning, obstacle avoidance and switching between autonomous and manual control.</li></ul></div><div><h3>Outcome and research lessons</h3><p>Uneven terrain exposed localization drift and unstable mapping. Adjusting GNSS configuration and combining RGB-D depth with LiDAR helped, but the experience motivated my interest in robust autonomy under uncertain sensing.</p></div></div>
+    <div id="projects"><section class="panel page-intro"><h1>Research &amp; projects</h1><p class="intro-copy">I started with a circuit board and eight ultrasonic sensors. Later I led autonomous navigation for our Mars rover and worked on hands-free control for an assistive robot.</p></section>
+    <nav class="jump-nav" aria-label="Jump to a project"><a class="" href="#rover">Rover autonomy</a><a class="" href="#uvc">UVC-PURGE</a><a class="" href="#assistive">Assistive robot</a><a class="" href="#thesis">Undergraduate thesis</a><a class="" href="#samsung">Samsung R&amp;D</a></nav>
+    <article class="panel research-case" id="rover">
+      <div class="case-top"><div><span class="kicker">Autonomous systems · 2021–2023</span><h2>Mongol Barota Mars Rover</h2><p class="case-summary">Seven of us helped revive MIST Mongol Barota. I spent my first year on the electrical team, moved to software in my second year and led autonomous navigation in my third. Our PHOENIX 2.0 rover could switch between manual control and autonomous navigation.</p></div><dl class="fact-list"><div><dt>Role</dt><dd>Electrical &amp; software subteams; later autonomy lead</dd></div><div><dt>Team results</dt><dd>URC 2021 global champion; ARC 2022 third place</dd></div><div><dt>Platform</dt><dd>ROS Navigation Stack</dd></div></dl></div>
+      <div class="case-layout"><figure class="case-figure"><a href="https://youtu.be/wBwTMOv7OeM" aria-label="Watch the Mongol Barota Mars Rover demonstration"><img class="" src="../assets/images/achievements/mongol_barota.jpg" alt="MIST Mongol Barota team at University Rover Challenge 2021" loading="lazy" decoding="async"><span>▶ &nbsp; Watch demo</span></a><figcaption>MIST Mongol Barota team at University Rover Challenge 2021</figcaption></figure>
+      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>Worked on Li-Po power distribution, voltage conversion and protection circuitry before moving to software.</li><li>Integrated GPS, IMU, LiDAR and ZED2 RGB-D sensing for EKF-based localization and SLAM.</li><li>Integrated ROS nodes for waypoint navigation and tuned the global and local planners. I also used sonar for obstacle and drop-off detection.</li></ul></div><div><h3>What I learned</h3><p>On uneven ground, the rover’s estimated position drifted and the map became unstable. I adjusted the GPS configuration, changed how we built the map and combined ZED 2 depth measurements with 2D LiDAR. That helped, but the drift persisted. I wanted to know how a planner could account for the uncertainty left in the position estimate.</p></div></div></div>
+      
       <ul class="tags" aria-label="Methods and topics"><li>ROS</li><li>EKF</li><li>SLAM</li><li>LiDAR</li><li>RGB-D</li><li>GPS / IMU</li></ul>
-      <div class="inline-links"><a class="text-link" href="https://youtu.be/wBwTMOv7OeM">Rover demonstration ↗</a><a class="text-link" href="https://www.thedailystar.net/star-youth/news/mists-mongol-barota-tops-the-prestigious-university-rover-challenge-2021-bracu-ranks-4th-2107697">URC news coverage ↗</a></div>
+      <div class="inline-links"><a class="text-link" href="https://www.thedailystar.net/star-youth/news/mists-mongol-barota-tops-the-prestigious-university-rover-challenge-2021-bracu-ranks-4th-2107697">URC news coverage</a></div>
     </article>
-    <article class="research-case" id="uvc">
-      <div class="case-top"><div><span class="kicker">Medical robotics · 2020–2021</span><h2>UVC-PURGE</h2><p class="case-summary">A cost-effective mobile disinfection robot designed during the COVID-19 pandemic for remote and semi-autonomous operation in indoor environments.</p></div><dl class="fact-list"><div><dt>Supervisor</dt><dd>Dr. Muhammad Nazrul Islam</dd></div><div><dt>Recognition</dt><dd>UK-RAS Medical Robotics Challenge, application category winner</dd></div><div><dt>Publication</dt><dd>IEEE Access, 2022</dd></div></dl></div>
-      <figure class="case-figure"><img class="" src="../assets/images/achievements/uvc_purge.jpg" alt="Team UVC-PURGE with the medical disinfection robot" loading="lazy" decoding="async"><figcaption>Team UVC-PURGE with the medical disinfection robot</figcaption></figure>
-      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>Designed the circuit board and programmed the Arduino-based sensor and control system.</li><li>Implemented sonar obstacle avoidance and stair-edge detection using eight ultrasonic sensors.</li><li>Worked on subsystem integration and supported broader disinfection and usability evaluation.</li></ul></div><div><h3>Outcome and research lessons</h3><p>Indoor trials showed that the initial 50 cm stopping threshold was too conservative. A 15 cm threshold enabled more practical movement in the tested setting. The project taught me to balance safety with usability through hardware testing.</p></div></div>
+    <article class="panel research-case" id="uvc">
+      <div class="case-top"><div><span class="kicker">Medical robotics · 2020–2021</span><h2>UVC-PURGE</h2><p class="case-summary">During the COVID-19 lockdown, my teammates and I spent months in our robotics lab at MIST building a low-cost disinfection robot. An operator could steer it remotely using a camera, while the robot checked for obstacles and stair edges.</p></div><dl class="fact-list"><div><dt>Supervisor</dt><dd>Dr. Muhammad Nazrul Islam</dd></div><div><dt>Recognition</dt><dd>UK-RAS Medical Robotics Challenge, application category winner</dd></div><div><dt>Publication</dt><dd>IEEE Access, 2022</dd></div></dl></div>
+      <div class="case-layout"><figure class="case-figure"><a href="https://youtu.be/hXhjbASMYH0" aria-label="Watch the UVC-PURGE demonstration"><img class="" src="../assets/images/achievements/uvc_purge.jpg" alt="Team UVC-PURGE with the medical disinfection robot" loading="lazy" decoding="async"><span>▶ &nbsp; Watch demo</span></a><figcaption>Team UVC-PURGE with the medical disinfection robot</figcaption></figure>
+      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>Designed the circuit board and programmed the Arduino-based sensor and control system.</li><li>Implemented sonar obstacle avoidance and stair-edge detection using eight ultrasonic sensors.</li><li>Helped assemble the robot and integrate the motors, power supply and communication between subsystems. Our team evaluated disinfection through microbial testing and usability with SUPR-Q.</li></ul></div><div><h3>What I learned</h3><p>I first programmed the robot to stop 50 cm from an obstacle. In tight spaces it stopped too often. At 15 cm it could move through the test area and still detected every obstacle we placed in its path.</p></div></div></div>
+      
+    <figure class="stopping">
+      <figcaption><strong>UVC-PURGE</strong> / Stopping distance in our indoor test</figcaption>
+      <div class="test-controls" hidden>
+        <button type="button" data-gap="50" aria-pressed="true">First trial · 50 cm</button>
+        <button type="button" data-gap="15" aria-pressed="false">Revised · 15 cm</button>
+      </div>
+      <div class="drawing" aria-hidden="true">
+        <div class="vehicle"><i></i><i></i><b></b></div><div class="measure"><span>50 cm</span></div><div class="wall"></div>
+      </div>
+      <p aria-live="polite">The robot stopped too often in tight spaces.</p>
+    </figure>
       <ul class="tags" aria-label="Methods and topics"><li>Arduino</li><li>Raspberry Pi</li><li>Ultrasonic sensing</li><li>Embedded control</li></ul>
-      <div class="inline-links"><a class="text-link" href="https://doi.org/10.1109/ACCESS.2022.3163243">IEEE Access paper ↗</a><a class="text-link" href="https://youtu.be/hXhjbASMYH0">Robot demonstration ↗</a><a class="text-link" href="https://www.thedailystar.net/star-youth/news/robot-built-mist-students-brings-glory-bangladesh-2061577">News coverage ↗</a></div>
+      <div class="inline-links"><a class="text-link" href="https://doi.org/10.1109/ACCESS.2022.3163243">IEEE Access paper</a><a class="text-link" href="https://www.thedailystar.net/star-youth/news/robot-built-mist-students-brings-glory-bangladesh-2061577">News coverage</a></div>
     </article>
-    <article class="research-case" id="thesis">
-      <div class="case-top"><div><span class="kicker">Undergraduate thesis · 2023–2024</span><h2>Multi-label thoracic disease detection</h2><p class="case-summary">A study of hybrid neural architectures for identifying multiple thoracic disease labels from chest X-rays, where class imbalance and dataset variability complicate learning.</p></div><dl class="fact-list"><div><dt>Supervisor</dt><dd>Dr. Muhammad Nazrul Islam</dd></div><div><dt>Datasets</dt><dd>NIH ChestX-ray14 and CheXpert</dd></div><div><dt>DLANet result</dt><dd>Mean AUROC 0.8473 across 14 disease classes</dd></div><div><dt>Status</dt><dd>Manuscript under review</dd></div></dl></div>
-      
-      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>Investigated multi-label classification using DenseNet121, GRU and attention-based modeling, alongside a ViT–DenseNet hybrid framework.</li><li>Used focal loss to mitigate class imbalance and evaluated model discrimination across disease classes.</li><li>Examined class activation heatmaps to interpret regions influencing model predictions.</li></ul></div><div><h3>Outcome and research lessons</h3><p>DLANet achieved a mean AUROC of 0.8473 across 14 disease classes in the study. The result is an experimental classification metric, not a clinical validation claim. This work strengthened my interest in model reliability and interpretable medical AI.</p></div></div>
-      <ul class="tags" aria-label="Methods and topics"><li>DenseNet121</li><li>GRU</li><li>Attention</li><li>ViT</li><li>Focal loss</li><li>AUROC</li></ul>
-      <div class="inline-links"><a class="text-link" href="../publications/">Publication status →</a></div>
-    </article>
-    <article class="research-case" id="assistive">
+    <article class="panel research-case" id="assistive">
       <div class="case-top"><div><span class="kicker">Assistive robotics · 2023–2024</span><h2>Multi-modal assistive robot navigation</h2><p class="case-summary">A capstone system exploring hands-free navigation for physically impaired users using multiple control modalities and remote caregiver assistance.</p></div><dl class="fact-list"><div><dt>Supervisor</dt><dd>Prof. M. Akhtaruzzaman</dd></div><div><dt>Publication</dt><dd>IEEE QPAIN, 2025</dd></div><div><dt>Control modes</dt><dd>Head orientation, voice and wireless control</dd></div></dl></div>
+      <div class="case-layout">
+      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>After initially considering EEG, we switched to a camera. I used face-api.js to map head orientation to movement commands.</li><li>Integrated a web interface that allows remote caregiver monitoring and assistance.</li><li>Supported evaluation of the system against conventional joystick control.</li></ul></div><div><h3>What I learned</h3><p>In a study with ten students, the task took an average of 20.56 seconds with head control and 10.01 seconds with a joystick. The difference raised two questions for me. How much time did the interface add, and how much would disappear with practice?</p></div></div></div>
       
-      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>Implemented vision-based head orientation detection and gesture-to-motion control using face tracking.</li><li>Integrated a web interface that allows remote caregiver monitoring and assistance.</li><li>Supported evaluation of the system against conventional joystick control.</li></ul></div><div><h3>Outcome and research lessons</h3><p>The evaluation highlighted the trade-offs between hands-free interaction and navigation efficiency. In a small study with student participants, head-based control was slower than joystick control, motivating future work on responsiveness and user adaptation.</p></div></div>
       <ul class="tags" aria-label="Methods and topics"><li>Computer vision</li><li>Head pose</li><li>Human–robot interaction</li><li>Web control</li></ul>
-      <div class="inline-links"><a class="text-link" href="https://doi.org/10.1109/QPAIN66474.2025.11171861">IEEE QPAIN paper ↗</a><a class="text-link" href="https://www.youtube.com/watch?v=BgpGymms6A8">System demonstration ↗</a></div>
+      <div class="inline-links"><a class="text-link" href="https://doi.org/10.1109/QPAIN66474.2025.11171861">IEEE QPAIN paper</a><a class="text-link" href="https://www.youtube.com/watch?v=BgpGymms6A8">System demonstration</a></div>
     </article>
-    <article class="research-case" id="health">
-      <div class="case-top"><div><span class="kicker">Professional engineering · 2026–present</span><h2>Wearable health systems</h2><p class="case-summary">Application-level work on Samsung Health Monitor, a regulated Software as a Medical Device product that supports health measurement workflows across mobile and wearable devices.</p></div><dl class="fact-list"><div><dt>Affiliation</dt><dd>Samsung R&amp;D Institute Bangladesh</dd></div><div><dt>Role</dt><dd>Level 2 Software Engineer</dd></div><div><dt>Scope</dt><dd>Application software and cross-device reliability</dd></div></dl></div>
+    <article class="panel research-case" id="thesis">
+      <div class="case-top"><div><span class="kicker">Undergraduate thesis · 2023–2024</span><h2>Multi-label thoracic disease detection</h2><p class="case-summary">A study of hybrid neural architectures for identifying multiple thoracic disease labels from chest X-rays, where class imbalance and dataset variability complicate learning.</p></div><dl class="fact-list"><div><dt>Supervisor</dt><dd>Dr. Muhammad Nazrul Islam</dd></div><div><dt>Datasets</dt><dd>NIH ChestX-ray14 and CheXpert</dd></div><div><dt>DLANet result</dt><dd>Mean AUROC 0.8473 across 14 disease classes</dd></div><div><dt>Status</dt><dd>Manuscript under review</dd></div></dl></div>
+      <div class="case-layout">
+      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>Investigated multi-label classification using DenseNet121, GRU and attention-based modeling, alongside a ViT–DenseNet hybrid framework.</li><li>Used focal loss to address class imbalance and evaluated both models with patient-level stratified validation.</li><li>Examined class activation heatmaps to interpret regions influencing model predictions.</li></ul></div><div><h3>What I learned</h3><p>Across the 14 disease classes, DLANet achieved a mean AUROC of 0.8473 and HybridNet achieved 0.8445. The two models differed in how they incorporated context. DLANet used a GRU with attention, while HybridNet paired a vision transformer with DenseNet.</p></div></div></div>
       
-      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list"><li>Develop and maintain Android and Wear OS functionality for sleep apnea, ECG and blood pressure workflows.</li><li>Support application and plugin compatibility across smartphones, Galaxy Watch and Galaxy Ring.</li><li>Work on software reliability, data handling and user experience under medical-data and privacy requirements.</li></ul></div><div><h3>Outcome and research lessons</h3><p>This experience motivates my interest in reliable, everyday physiological sensing and resource-conscious health AI. My professional responsibilities are at the software and integration layer, rather than the underlying diagnostic algorithms.</p></div></div>
-      <ul class="tags" aria-label="Methods and topics"><li>Android</li><li>Kotlin</li><li>Wear OS</li><li>SaMD</li><li>Cross-device integration</li></ul>
-      <div class="inline-links"><a class="text-link" href="../resume/#experience">Professional experience →</a></div>
+      <ul class="tags" aria-label="Methods and topics"><li>DenseNet121</li><li>GRU</li><li>Attention</li><li>ViT</li><li>Focal loss</li><li>AUROC</li></ul>
+      <div class="inline-links"><a class="text-link" href="../publications/">Publication status</a></div>
     </article>
-    <section class="section-block final-section"><div class="section-heading"><h2>Additional engineering projects</h2><p>Earlier coursework and systems development.</p></div><div class="compact-grid">
-      <article class="compact-card"><span class="kicker">Database project · 2022</span><h3>MCC Virtual Assistant</h3><p>Built a database project using Oracle Database and a Bootstrap frontend.</p><ul class="tags" aria-label="Methods and topics"><li>Oracle Database</li><li>Bootstrap</li><li>Database design</li></ul></article>
+    <section class="panel industry" id="samsung"><h2>Samsung R&amp;D</h2>
+      <p id="health">I work on Samsung Health Monitor for Android and Wear OS. I maintain the data flows, permissions and recovery paths that keep measurements available across phones, Galaxy Watch and Galaxy Ring. <a class="" href="../resume/#experience">Professional experience</a></p>
+      <div class="inventions"><article><h3>Smartphone photography · Patent submission</h3><p>I submitted an invention disclosure to Samsung for a lightweight computational photography method for smartphones. The submission is under patent review.</p></article><article><h3>Semantic search · Internal AI proof of concept</h3><p>I built an internal semantic search prototype to find results by meaning, even when the wording differs. My goal was to reduce the system’s dependence on GPUs.</p></article></div></section>
+    <section class="panel section-block final-section"><div class="section-heading"><h2>Additional engineering projects</h2><p>Earlier coursework and systems development.</p></div><div class="compact-grid">
+      <article class="compact-card"><span class="kicker">Database project · MIST · Feb–Jul 2022</span><h3>MCC Virtual Assistant</h3><p>For this database course project, I used Oracle Database to store and retrieve data and Bootstrap to build the web interface.</p><ul class="tags" aria-label="Methods and topics"><li>Oracle Database</li><li>Bootstrap</li><li>Database design</li></ul></article>
       <article class="compact-card"><span class="kicker">Embedded systems</span><h3>Universal Remote Cloner</h3><p>Developed a microprocessor and microcontroller system to capture, store and replay infrared signals.</p><ul class="tags" aria-label="Methods and topics"><li>Microcontrollers</li><li>Infrared</li><li>Embedded systems</li></ul></article>
-    </div></section>
+    </div></section></div>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
