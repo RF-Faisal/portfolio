@@ -50,11 +50,24 @@ for path in PAGES:
         assert "Away from the lab" not in content and 'data-caption=""' in content
         assert "wearable health sensing" in content and content.lower().count("wearable") == 1
         assert "Top 0.3%" in content and {"patent", "poc"} <= page.ids
+    if path in ("", "about/"):
+        assert 'I grew up in Jashore' not in content
     if path == "achievements/":
         assert [key for key in page.panels if key][:4] == ["urc", "ukras", "arc", "icpc"]
         assert "Top 0.3%" in content
+        assert "180+ top students from around 30 universities" in content
     if path == "projects/":
         assert [key for key in page.panels if key][:4] == ["rover", "uvc", "assistive", "thesis"]
+        assert {"uvc-safety", "thesis-architecture"} <= page.ids
+        assert 'youtube-nocookie.com/embed/BgpGymms6A8' in content
+        assert 'youtube.com/watch?v=BgpGymms6A8' in content
+        assert 'class="evidence-link"' in content
+        assert 'I started with a circuit board' not in content
+        assert "modified Elo rating system" in content
+    if path == "resume/":
+        assert "Senior Software Engineer" in content and "Galaxy Ring plugin" in content
+        assert "<strong>top 0.3%</strong>" not in content
+        assert "qualifying rounds" not in content
     parsed[path] = page
 
 checks = 0

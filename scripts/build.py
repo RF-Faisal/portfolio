@@ -20,7 +20,7 @@ ASSIST_VIDEO = "https://www.youtube.com/watch?v=BgpGymms6A8"
 def link(href, label, cls=""):
     return f'<a class="{cls}" href="{escape(href, quote=True)}">{escape(label)}</a>'
 
-def external(href, label, cls="text-link"):
+def external(href, label, cls="evidence-link"):
     return link(href, label, cls)
 
 def asset(p, path):
@@ -51,8 +51,8 @@ def page(path, label, description, body, canonical=None):
   <meta property="og:image" content="{BASE}assets/images/profile.jpg">
   <title>{escape(title)}</title>
   <link rel="icon" href="{asset(p, 'images/profile.jpg')}">
-  <link rel="stylesheet" href="{asset(p,'css/style.css')}?v=20261229e">
-  <script src="{asset(p,'js/main.js')}?v=20261229e" defer></script>
+  <link rel="stylesheet" href="{asset(p,'css/style.css')}?v=20261230a">
+  <script src="{asset(p,'js/main.js')}?v=20261230a" defer></script>
 </head>
 <body class="page-{active.strip('/') or 'home'}">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -87,8 +87,9 @@ def page(path, label, description, body, canonical=None):
 def section_head(title, subtitle=""):
     return f'<div class="section-heading"><h2>{title}</h2>{f"<p>{subtitle}</p>" if subtitle else ""}</div>'
 
-def intro(title, description, extra=""):
-    return f'<section class="panel page-intro"><h1>{title}</h1><p class="intro-copy">{description}</p>{extra}</section>'
+def intro(title, description="", extra=""):
+    copy = f'<p class="intro-copy">{description}</p>' if description else ""
+    return f'<section class="panel page-intro"><h1>{title}</h1>{copy}{extra}</section>'
 
 def tags(items):
     return '<ul class="tags" aria-label="Methods and topics">' + "".join(f"<li>{escape(t)}</li>" for t in items) + '</ul>'
@@ -109,14 +110,16 @@ def paper_rows(p, full=False, brief=False):
             "assistive":"M. Bilwal, J. U. Tanvin, S. M. S. Rahman, <b>M. R. F. Faisal</b> et al.",
             "thesis":"Co-author · M Rayhan Ferdous Faisal",
         }[anchor]
-        heading = link(url,title) if url else escape(title)
+        heading = escape(title)
         details = ""
         if brief and not url:
             details = '<p>In our undergraduate thesis, DLANet reached a mean AUROC of 0.8473 across 14 disease classes.</p>'
         if full:
             details = f'<p>{escape(description)}</p>'
             if url:
-                details += external(ASSIST_VIDEO if anchor=="assistive" else UVC_VIDEO,"Watch demonstration")
+                details += f'<div class="inline-links paper-actions">{external(url,"Read paper")}{external(ASSIST_VIDEO if anchor=="assistive" else UVC_VIDEO,"Watch demonstration")}</div>'
+        if url and not full:
+            details += external(url, "Read paper")
         rows.append(f'<article class="paper" id="paper-{anchor}"><div class="paper-year">{year_html}</div><div><h3>{heading}</h3><p class="byline">{author}</p><p class="venue">{escape(venue)}</p>{details}</div></article>')
     return '<div class="paper-list">' + "".join(rows) + '</div>'
 
@@ -189,7 +192,7 @@ def home(p):
     </section>
     {samsung()}
     <section class="panel lined"><div class="rail"><h2>Research papers</h2><p>2 peer-reviewed papers<br>1 manuscript under review</p></div><div>{paper_rows(p,brief=True)}</div></section>
-    <section class="panel lined personal"><div class="rail"><h2>Outside work</h2></div><div class="writing"><p>I grew up in Jashore and spent much of my school life preparing for Math Olympiads. Years later, I got to write problems, check scripts and visit rural schools with the Bangladesh Math Olympiad team.</p><p>I play football and tennis, cycle and enjoy travelling, photography and art.</p></div></section>
+    <section class="panel lined personal"><div class="rail"><h2>Outside work</h2></div><div class="writing"><p>I’ve {link(p+"leadership/","volunteered")} in the math and programming communities as a mentor, problem setter and contest judge.</p><p>In my free time, I enjoy playing football and tennis and going cycling. I also like travelling, photography and art.</p></div></section>
     """
 
 def case(p, ident, kicker, title, summary, image_data, facts, contributions, conclusion, methods, links):
@@ -197,46 +200,101 @@ def case(p, ident, kicker, title, summary, image_data, facts, contributions, con
     if image_data:
         url = ROVER_VIDEO if ident=="rover" else UVC_VIDEO
         image_html = f'<figure class="case-figure"><a href="{url}" aria-label="Watch the {title} demonstration">{photo(p,*image_data)}<span>▶ &nbsp; Watch demo</span></a><figcaption>{escape(image_data[1])}</figcaption></figure>'
-        links = [l for l in links if url not in l]
+        # Keep the linked action underneath the photograph as well.
+    elif ident == "assistive":
+        video_id = ASSIST_VIDEO.split("v=")[1]
+        image_html = f'<figure class="case-figure video-figure"><div class="video-player"><iframe src="https://www.youtube-nocookie.com/embed/{video_id}" title="Multi-modal assistive robot navigation demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>System demonstration</figcaption></figure>'
 
     facts_html = '<dl class="fact-list">' + ''.join(f'<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k,v in facts) + '</dl>'
     bullet_html = ''.join(f'<li>{escape(x)}</li>' for x in contributions)
     return f'''<article class="panel research-case" id="{ident}">
       <div class="case-top"><div><span class="kicker">{kicker}</span><h2>{title}</h2><p class="case-summary">{summary}</p></div>{facts_html}</div>
       <div class="case-layout">{image_html}
-      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list">{bullet_html}</ul></div><div><h3>What I learned</h3><p>{conclusion}</p></div></div></div>
-      {stopping_test() if ident=="uvc" else ""}
+      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list">{bullet_html}</ul></div>{f"<div><h3>What I learned</h3><p>{conclusion}</p></div>" if conclusion else ""}</div></div>
+      {safety_demo() if ident=="uvc" else thesis_diagram() if ident=="thesis" else ""}
       {tags(methods)}
       <div class="inline-links">{''.join(links)}</div>
     </article>'''
 
-def stopping_test():
+def safety_demo():
     return """
-    <figure class="stopping">
-      <figcaption><strong>UVC-PURGE</strong> / Stopping distance in our indoor test</figcaption>
-      <div class="test-controls" hidden>
-        <button type="button" data-gap="50" aria-pressed="true">First trial · 50 cm</button>
-        <button type="button" data-gap="15" aria-pressed="false">Revised · 15 cm</button>
+    <figure class="safety-demo" id="uvc-safety">
+      <div class="figure-heading"><h3>Ultrasonic obstacle and stair-edge detection</h3><button class="evidence-link replay-safety" type="button" hidden>Play demonstration</button></div>
+      <div class="safety-grid">
+        <div class="safety-scene">
+          <h4>Obstacle avoidance</h4>
+          <div class="safety-drawing obstacle-scene" aria-hidden="true">
+            <span class="scene-label obstacle-label">Obstacle</span>
+            <div class="floor"></div><div class="barrier"></div>
+            <div class="demo-robot"><span class="robot-label">Robot</span><span class="wheel left"></span><span class="wheel right"></span><span class="sensor"></span><span class="sonar forward"></span></div>
+            <span class="stop-mark">STOP</span>
+          </div>
+          <p>Forward-facing sonar detects an obstruction and the control system stops the robot before contact.</p>
+        </div>
+        <div class="safety-scene">
+          <h4>Stair-edge detection</h4>
+          <div class="safety-drawing stair-scene" aria-hidden="true">
+            <span class="scene-label edge-label">Stair edge</span>
+            <div class="floor"></div><div class="stair-flight"></div>
+            <div class="demo-robot"><span class="robot-label">Robot</span><span class="wheel left"></span><span class="wheel right"></span><span class="sensor"></span><span class="sonar downward"></span></div>
+            <span class="stop-mark">STOP</span>
+          </div>
+          <p>A downward-facing sensor detects a drop in the floor. The controller stops the robot before its wheels reach the edge.</p>
+        </div>
       </div>
-      <div class="drawing" aria-hidden="true">
-        <div class="vehicle"><i></i><i></i><b></b></div><div class="measure"><span>50 cm</span></div><div class="wall"></div>
+      <figcaption>Illustration of the sensor-based safety system. Geometry and motion are schematic.</figcaption>
+      <span class="visually-hidden safety-status" role="status"></span>
+    </figure>"""
+
+def thesis_diagram():
+    return """
+    <figure class="model-diagram" id="thesis-architecture">
+      <h3>Proposed model architectures</h3>
+      <div class="model-grid">
+        <div class="model">
+          <h4>DLANet</h4>
+          <div class="model-input">Chest X-ray <small>150 × 150 × 3</small></div>
+          <div class="model-arrow" aria-hidden="true">↓</div>
+          <div class="model-node">DenseNet121 <small>Global average pooling</small></div>
+          <div class="model-arrow" aria-hidden="true">↓</div>
+          <div class="model-node">Dense layer <small>Reshape for GRU</small></div>
+          <div class="model-arrow" aria-hidden="true">↓</div>
+          <div class="model-node">GRU + attention</div>
+          <div class="model-arrow" aria-hidden="true">↓</div>
+          <div class="model-output">Sigmoid <small>14 disease labels</small></div>
+        </div>
+        <div class="model">
+          <h4>HybridNet</h4>
+          <div class="model-input">Chest X-ray <small>224 × 224 × 3</small></div>
+          <div class="model-arrow model-fork" aria-hidden="true"><span>↓</span><span>↓</span></div>
+          <div class="model-branches">
+            <div class="model-node">ViT-B/16 <small>Flatten + batch norm</small></div>
+            <div class="model-node">DenseNet121 <small>Global average pooling</small></div>
+          </div>
+          <div class="model-arrow model-fork merge" aria-hidden="true"><span>↓</span><span>↓</span></div>
+          <div class="model-node">Feature concatenation</div>
+          <div class="model-arrow" aria-hidden="true">↓</div>
+          <div class="model-node">Dense layer (512 units) <small>Dropout + batch norm</small></div>
+          <div class="model-arrow" aria-hidden="true">↓</div>
+          <div class="model-output">Sigmoid <small>14 disease labels</small></div>
+        </div>
       </div>
-      <p aria-live="polite">The robot stopped too often in tight spaces.</p>
+      <figcaption>Architecture overview based on the thesis manuscript. Intermediate layers grouped for readability.</figcaption>
     </figure>"""
 
 def projects(p):
-    return intro("Research &amp; projects", "I started with a circuit board and eight ultrasonic sensors. Later I led autonomous navigation for our Mars rover and worked on hands-free control for an assistive robot.") + f'''
+    return intro("Research &amp; projects") + f'''
     <nav class="jump-nav" aria-label="Jump to a project">{link("#rover","Rover autonomy")}{link("#uvc","UVC-PURGE")}{link("#assistive","Assistive robot")}{link("#thesis","Undergraduate thesis")}{link("#samsung","Samsung R&D")}</nav>
     {case(p,"rover","Autonomous systems · 2021–2023","Mongol Barota Mars Rover","Seven of us helped revive MIST Mongol Barota. I spent my first year on the electrical team, moved to software in my second year and led autonomous navigation in my third. Our PHOENIX 2.0 rover could switch between manual control and autonomous navigation.",("achievements/mongol_barota.jpg","MIST Mongol Barota team at University Rover Challenge 2021"),[("Role","Electrical & software subteams; later autonomy lead"),("Team results","URC 2021 global champion; ARC 2022 third place"),("Platform","ROS Navigation Stack")],["Worked on Li-Po power distribution, voltage conversion and protection circuitry before moving to software.","Integrated GPS, IMU, LiDAR and ZED2 RGB-D sensing for EKF-based localization and SLAM.","Integrated ROS nodes for waypoint navigation and tuned the global and local planners. I also used sonar for obstacle and drop-off detection."],"On uneven ground, the rover’s estimated position drifted and the map became unstable. I adjusted the GPS configuration, changed how we built the map and combined ZED 2 depth measurements with 2D LiDAR. That helped, but the drift persisted. I wanted to know how a planner could account for the uncertainty left in the position estimate.",["ROS","EKF","SLAM","LiDAR","RGB-D","GPS / IMU"],[external(ROVER_VIDEO,"Rover demonstration"),external(ROVER_NEWS,"URC news coverage")])}
-    {case(p,"uvc","Medical robotics · 2020–2021","UVC-PURGE","During the COVID-19 lockdown, my teammates and I spent months in our robotics lab at MIST building a low-cost disinfection robot. An operator could steer it remotely using a camera, while the robot checked for obstacles and stair edges.",("achievements/uvc_purge.jpg","Team UVC-PURGE with the medical disinfection robot"),[("Supervisor","Dr. Muhammad Nazrul Islam"),("Recognition","UK-RAS Medical Robotics Challenge, application category winner"),("Publication","IEEE Access, 2022")],["Designed the circuit board and programmed the Arduino-based sensor and control system.","Implemented sonar obstacle avoidance and stair-edge detection using eight ultrasonic sensors.","Helped assemble the robot and integrate the motors, power supply and communication between subsystems. Our team evaluated disinfection through microbial testing and usability with SUPR-Q."],"I first programmed the robot to stop 50 cm from an obstacle. In tight spaces it stopped too often. At 15 cm it could move through the test area and still detected every obstacle we placed in its path.",["Arduino","Raspberry Pi","Ultrasonic sensing","Embedded control"],[external(UVC_PAPER,"IEEE Access paper"),external(UVC_VIDEO,"Robot demonstration"),external(UVC_NEWS,"News coverage")])}
+    {case(p,"uvc","Medical robotics · 2020–2021","UVC-PURGE","During the COVID-19 lockdown, my teammates and I spent months in our robotics lab at MIST building a low-cost disinfection robot. An operator could steer it remotely using a camera, while the robot checked for obstacles and stair edges.",("achievements/uvc_purge.jpg","Team UVC-PURGE with the medical disinfection robot"),[("Supervisor","Dr. Muhammad Nazrul Islam"),("Recognition","UK-RAS Medical Robotics Challenge, application category winner"),("Publication","IEEE Access, 2022")],["Designed the circuit board and programmed the Arduino-based sensor and control system.","Implemented sonar obstacle avoidance and stair-edge detection using eight ultrasonic sensors.","Helped assemble the robot and integrate the motors, power supply and communication between subsystems. Our team evaluated disinfection through microbial testing and usability with SUPR-Q."],"",["Arduino","Raspberry Pi","Ultrasonic sensing","Embedded control"],[external(UVC_PAPER,"IEEE Access paper"),external(UVC_VIDEO,"Robot demonstration"),external(UVC_NEWS,"News coverage")])}
     {case(p,"assistive","Assistive robotics · 2023–2024","Multi-modal assistive robot navigation","A capstone system exploring hands-free navigation for physically impaired users using multiple control modalities and remote caregiver assistance.",None,[("Supervisor","Prof. M. Akhtaruzzaman"),("Publication","IEEE QPAIN, 2025"),("Control modes","Head orientation, voice and wireless control")],["After initially considering EEG, we switched to a camera. I used face-api.js to map head orientation to movement commands.","Integrated a web interface that allows remote caregiver monitoring and assistance.","Supported evaluation of the system against conventional joystick control."],"In a study with ten students, the task took an average of 20.56 seconds with head control and 10.01 seconds with a joystick. The difference raised two questions for me. How much time did the interface add, and how much would disappear with practice?",["Computer vision","Head pose","Human–robot interaction","Web control"],[external(ASSIST_PAPER,"IEEE QPAIN paper"),external(ASSIST_VIDEO,"System demonstration")])}
-    {case(p,"thesis","Undergraduate thesis · 2023–2024","Multi-label thoracic disease detection","A study of hybrid neural architectures for identifying multiple thoracic disease labels from chest X-rays, where class imbalance and dataset variability complicate learning.",None,[("Supervisor","Dr. Muhammad Nazrul Islam"),("Datasets","NIH ChestX-ray14 and CheXpert"),("DLANet result","Mean AUROC 0.8473 across 14 disease classes"),("Status","Manuscript under review")],["Investigated multi-label classification using DenseNet121, GRU and attention-based modeling, alongside a ViT–DenseNet hybrid framework.","Used focal loss to address class imbalance and evaluated both models with patient-level stratified validation.","Examined class activation heatmaps to interpret regions influencing model predictions."],"Across the 14 disease classes, DLANet achieved a mean AUROC of 0.8473 and HybridNet achieved 0.8445. The two models differed in how they incorporated context. DLANet used a GRU with attention, while HybridNet paired a vision transformer with DenseNet.",["DenseNet121","GRU","Attention","ViT","Focal loss","AUROC"],[link(p+"publications/","Publication status","text-link")])}
+    {case(p,"thesis","Undergraduate thesis · 2023–2024","Multi-label thoracic disease detection","A study of hybrid neural architectures for identifying multiple thoracic disease labels from chest X-rays, where class imbalance and dataset variability complicate learning.",None,[("Supervisor","Dr. Muhammad Nazrul Islam"),("Datasets","NIH ChestX-ray14 and CheXpert"),("DLANet result","Mean AUROC 0.8473 across 14 disease classes"),("Status","Manuscript under review")],["Investigated multi-label classification using DenseNet121, GRU and attention-based modeling, alongside a ViT–DenseNet hybrid framework.","Used focal loss to address class imbalance and evaluated both models with patient-level stratified validation.","Examined class activation heatmaps to interpret regions influencing model predictions."],"Across the 14 disease classes, DLANet achieved a mean AUROC of 0.8473 and HybridNet achieved 0.8445. The two models differed in how they incorporated context. DLANet used a GRU with attention, while HybridNet paired a vision transformer with DenseNet.",["DenseNet121","GRU","Attention","ViT","Focal loss","AUROC"],[link(p+"publications/","Publication status","evidence-link")])}
     <section class="panel industry" id="samsung"><h2>Samsung R&amp;D</h2>
       <p id="health">I work on Samsung Health Monitor for Android and Wear OS. I maintain the data flows, permissions and recovery paths that keep measurements available across phones, Galaxy Watch and Galaxy Ring. {link(p+"resume/#experience","Professional experience")}</p>
       <div class="inventions"><article><h3>Smartphone photography · Patent submission</h3><p>{PATENT}</p></article><article><h3>Semantic search · Internal AI proof of concept</h3><p>{POC}</p></article></div></section>
     <section class="panel section-block final-section"><div class="section-heading"><h2>Additional engineering projects</h2><p>Earlier coursework and systems development.</p></div><div class="compact-grid">
-      <article class="compact-card"><span class="kicker">Database project · MIST · Feb–Jul 2022</span><h3>MCC Virtual Assistant</h3><p>For this database course project, I used Oracle Database to store and retrieve data and Bootstrap to build the web interface.</p>{tags(["Oracle Database","Bootstrap","Database design"])}</article>
-      <article class="compact-card"><span class="kicker">Embedded systems</span><h3>Universal Remote Cloner</h3><p>Developed a microprocessor and microcontroller system to capture, store and replay infrared signals.</p>{tags(["Microcontrollers","Infrared","Embedded systems"])}</article>
+      <article class="compact-card"><span class="kicker">Database project · MIST · Feb–Jul 2022</span><h3>MCC Virtual Assistant</h3><p>We built a database management system using Oracle Database and Bootstrap and implemented a modified Elo rating system.</p>{tags(["Oracle Database","Bootstrap","Database design","Elo rating"])}</article>
+      <article class="compact-card"><span class="kicker">Embedded systems</span><h3>Universal Remote Cloner</h3><p>Developed a microprocessor and microcontroller system to capture, store and replay infrared signals so that one remote could act as a substitute for all of the original remotes.</p>{tags(["Microcontrollers","Infrared","Embedded systems"])}</article>
     </div></section>'''
 
 def publications(p):
@@ -261,12 +319,12 @@ def cv(p):
     </section>
     <section class="panel cv-section" id="papers"><h2>Publications</h2>{paper_rows(p)}</section>
     <section class="panel cv-section" id="experience"><h2>Professional experience</h2>
-      {item("Samsung Health Monitor","Level 2 Software Engineer · Samsung R&amp;D Institute Bangladesh · Jan 2026–present",["Maintain application-level Android and Wear OS functionality supporting sleep apnea, ECG and blood pressure workflows.", "Support device integration, reliability, compatibility and medical-data handling across phones, Galaxy Watch and Galaxy Ring in a regulated SaMD environment."])}
+      {item("Samsung Health Monitor","Senior Software Engineer · Samsung R&amp;D Institute Bangladesh · Jan 2026–present",["Maintain application-level Android and Wear OS functionality supporting sleep apnea, ECG and blood pressure workflows.", "Support device integration, reliability, compatibility and medical-data handling across phones, Galaxy Watch and Galaxy Ring in a regulated SaMD environment.", "Develop and maintain the phone-side Galaxy Ring plugin, handling incoming measurement data through a secure channel and supporting reliable measurement delivery to Samsung Health Monitor."])}
       {item("Tizen SDK","Software Engineer · Samsung R&amp;D Institute Bangladesh · Feb 2024–Dec 2025",["Redesigned Tizen Certificate Manager with an Express backend, React frontend and REST API documentation.", "Replaced Java and Bouncy Castle with Node Forge for PKCS#12 certificate generation. Documented the REST API with Swagger.", "Worked on proxy handling across platforms and secure credential storage on Ubuntu for Tizen Package Manager and Installer."])}
       {item("Patent submission and internal AI proof of concept","Samsung R&amp;D Institute Bangladesh",[PATENT,POC])}
     </section>
     <section class="panel cv-section" id="honors"><h2>Selected honors</h2><ul class="bullet-list">
-      <li>Global team champion, University Rover Challenge 2021</li><li>Third place, Anatolian Rover Challenge 2022</li><li>Application Category Winner, UK-RAS Medical Robotics Challenge 2020</li><li>ICPC Asia West Continent Final · Three-time qualifier. Placed 17th among 72 finalists in the 2023 season, approximately the <strong>top 0.3%</strong> of 6,000+ teams in the qualifying rounds.</li><li>ICPC Dhaka Regional · Four-time qualifier, best rank 16th of 300 teams</li><li>6th place, National Undergraduate Mathematical Olympiad, Dhaka North round</li><li>Departmental Best Engineer Award, Samsung R&amp;D Institute Bangladesh, Q3 2024</li><li>Samsung SWC Professional Certification, 2024</li></ul>{link(p+"achievements/","Full honors list","text-link")}</section>
+      <li>Global team champion, University Rover Challenge 2021</li><li>Third place, Anatolian Rover Challenge 2022</li><li>Application Category Winner, UK-RAS Medical Robotics Challenge 2020</li><li>ICPC Asia West Continent Final · Three-time qualifier. Placed 17th among 72 finalists in the 2023 season, approximately the top 0.3% of 6,000+ teams.</li><li>ICPC Dhaka Regional · Four-time qualifier, best rank 16th of 300 teams</li><li>6th place, National Undergraduate Mathematical Olympiad, Dhaka North round</li><li>Departmental Best Engineer Award, Samsung R&amp;D Institute Bangladesh, Q3 2024</li><li>Samsung SWC Professional Certification, 2024</li></ul>{link(p+"achievements/","Full honors list","text-link")}</section>
     <section class="panel cv-section" id="skills"><h2>Technical skills</h2><dl class="skills">
       <div><dt>Programming</dt><dd>Python, C/C++, Java, Kotlin, TypeScript, C#</dd></div>
       <div><dt>Robotics</dt><dd>ROS, autonomous navigation, SLAM, sensor integration and fusion, embedded systems</dd></div>
@@ -281,7 +339,7 @@ HONORS = [
 ("arc","2022 · International robotics","Third place · Anatolian Rover Challenge","After the University Rover Challenge, we took the rover to Türkiye and competed against teams from Europe and Asia. We finished third at the 2022 Anatolian Rover Challenge.", "arc22.jpg", "https://verified.sertifier.com/en/verify/99099599512592/", "Verify certificate"),
 ("icpc","2021–2023 · Competitive programming","ICPC Asia West · 17th overall · Top 0.3%","I qualified three times, starting with MIST’s first appearance in 2021. In the 2023 season, Tariq Hasan Rizu, Munjib Hasan Chowdhury and I competed as MIST_FrostByte_1.2. We placed 17th among 72 finalists and 6th among teams from Bangladesh. It was MIST’s best finish to date. With more than 6,000 teams competing across the preliminary and regional rounds in Bangladesh, India, Pakistan, Afghanistan and Iran, our finish put us in approximately the top 0.3% of the original field.", "icpc-asia-west.jpg",MIST_REPORT,"MIST Computer Club report"),
 ("dhaka","2020–2023 · Competitive programming","Four-time ICPC Dhaka Regionalist","I qualified for the Dhaka Regional four times between 2020 and 2023. My best finish was 16th in a field of 300 teams.", "icpc-dhaka.jpg","",""),
-("math","Undergraduate mathematics","6th place · National Undergraduate Mathematical Olympiad","I placed sixth in the Dhaka North round, competing with students from around 30 universities.", "undergrad-math-olympiad.jpg","",""),
+("math","Undergraduate mathematics","6th place · National Undergraduate Mathematical Olympiad","I placed sixth among the top ten winners in the Dhaka North round, competing with 180+ top students from around 30 universities.", "undergrad-math-olympiad.jpg","",""),
 ("engineer","2024 · Professional recognition","Departmental Best Engineer Award · Samsung R&D Institute Bangladesh","Recognized in Q3 2024 for work on Tizen SDK development.", "samsung-best-engineer.jpg","",""),
 ("programmer","2021 · MIST CSE Talent Hunt","Best Programmer, Senior Level","Recognized in the senior programming category.", "bestProgrammerMistTH.png","",""),
 ("samurai","2022 · Hackathon","Code Samurai · Finalist","Qualified for the final round; ranked 27th among 250 teams in the preliminary round.", "code-samurai-2022.jpg","https://lightoj.com/contest/code-samurai-2022-preliminary/ranklist","Ranklist"),

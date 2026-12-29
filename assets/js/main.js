@@ -66,21 +66,28 @@ if (album) {
     });
   }
 }
-const test = document.querySelector('.stopping');
-if (test) {
-  test.querySelector('.test-controls').hidden = false;
-  for (const button of test.querySelectorAll('button')) {
-    button.addEventListener('click', () => {
-      const gap = button.dataset.gap;
-      test.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
-      button.setAttribute('aria-pressed','true');
-      test.classList.toggle('revised', gap === '15');
-      test.querySelector('.measure span').textContent = gap + ' cm';
-      test.querySelector('p').textContent = gap === '15'
-        ? 'At 15 cm the robot could move through the test area and still detected every obstacle in our trials.'
-        : 'At 50 cm the robot stopped too often in tight spaces.';
-    });
-  }
+const safetyDemo = document.querySelector('.safety-demo');
+if (safetyDemo) {
+  const play = safetyDemo.querySelector('.replay-safety');
+  const status = safetyDemo.querySelector('.safety-status');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let done;
+  play.hidden = false;
+  play.addEventListener('click', () => {
+    clearTimeout(done);
+    safetyDemo.classList.remove('is-playing');
+    if (!reducedMotion.matches) {
+      void safetyDemo.offsetWidth; // Restart the animation on replay.
+      safetyDemo.classList.add('is-playing');
+      status.textContent = 'Robots approaching the hazards.';
+    }
+    const finish = () => {
+      play.textContent = 'Replay demonstration';
+      status.textContent = 'The robots have stopped safely before the obstacle and stair edge.';
+    };
+    if (reducedMotion.matches) finish();
+    else done = setTimeout(finish, 2700);
+  });
 }
 const form = document.querySelector('#contact-form');
 if (form) {
