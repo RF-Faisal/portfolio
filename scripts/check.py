@@ -52,6 +52,8 @@ for path in PAGES:
         assert "Top 0.3%" in content and {"patent", "poc"} <= page.ids
     if path in ("", "about/"):
         assert 'I grew up in Jashore' not in content
+        assert 'PhD aspirant' in content
+        assert 'I’m interested in building robots that can navigate reliably in the real world.' in content
     if path == "achievements/":
         assert [key for key in page.panels if key][:4] == ["urc", "ukras", "arc", "icpc"]
         assert "Top 0.3%" in content
@@ -64,6 +66,9 @@ for path in PAGES:
         assert 'class="evidence-link"' in content
         assert 'I started with a circuit board' not in content
         assert "modified Elo rating system" in content
+        assert "What I learned" not in content
+        for heading in ("Field tests and limitations", "Ultrasonic obstacle and stair-edge detection", "User study", "Model evaluation"):
+            assert f"<h3>{heading}</h3>" in content, heading
     if path == "resume/":
         assert "Senior Software Engineer" in content and "Galaxy Ring plugin" in content
         assert "<strong>top 0.3%</strong>" not in content

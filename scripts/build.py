@@ -158,9 +158,7 @@ def home(p):
       <div class="bio">
         <p class="place">Dhaka, Bangladesh</p>
         <h1>M <em>Rayhan</em><br>Ferdous Faisal</h1>
-        <p class="role">Software Engineer, Samsung R&amp;D Institute Bangladesh</p>
-        <p>I started out designing power distribution circuits for our university’s {link(p+"projects/#rover","Mars rover")}. By my third year on the team, I was leading autonomous navigation. On uneven ground, our estimate of the rover’s position kept drifting.</p>
-        <p>I want to study a question that came out of those field tests. <strong>How should a robot plan its next move when it is unsure of its position?</strong></p>
+        <p>I’m Rayhan, a software engineer at Samsung R&amp;D and a PhD aspirant with a background in {link(p+"projects/#rover","robotics")} and {link(p+"achievements/#icpc","competitive programming")}. I’m interested in building robots that can navigate reliably in the real world.</p>
         <p class="education">B.Sc. in Computer Science and Engineering, Military Institute of Science and Technology (MIST), 2024</p>
         <div class="profile-links inline-links">{link("mailto:"+EMAIL,"Email")}{link(SCHOLAR,"Google Scholar")}{link(GITHUB,"GitHub")}{link(LINKEDIN,"LinkedIn")}</div>
       </div>
@@ -207,10 +205,16 @@ def case(p, ident, kicker, title, summary, image_data, facts, contributions, con
 
     facts_html = '<dl class="fact-list">' + ''.join(f'<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k,v in facts) + '</dl>'
     bullet_html = ''.join(f'<li>{escape(x)}</li>' for x in contributions)
+    findings_heading = {
+        "rover": "Field tests and limitations",
+        "assistive": "User study",
+        "thesis": "Model evaluation",
+    }.get(ident, "Results")
+
     return f'''<article class="panel research-case" id="{ident}">
       <div class="case-top"><div><span class="kicker">{kicker}</span><h2>{title}</h2><p class="case-summary">{summary}</p></div>{facts_html}</div>
       <div class="case-layout">{image_html}
-      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list">{bullet_html}</ul></div>{f"<div><h3>What I learned</h3><p>{conclusion}</p></div>" if conclusion else ""}</div></div>
+      <div class="case-details"><div><h3>My work</h3><ul class="bullet-list">{bullet_html}</ul></div>{f"<div><h3>{findings_heading}</h3><p>{conclusion}</p></div>" if conclusion else ""}</div></div>
       {safety_demo() if ident=="uvc" else thesis_diagram() if ident=="thesis" else ""}
       {tags(methods)}
       <div class="inline-links">{''.join(links)}</div>
