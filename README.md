@@ -1,53 +1,28 @@
-# M Rayhan Ferdous Faisal — Portfolio
+# M Rayhan Ferdous Faisal — academic portfolio
 
-Responsive academic portfolio hosted with GitHub Pages.
+A responsive static portfolio for research and engineering, hosted on GitHub Pages.
 
-## Project structure
+## Editing
+The shared layout and page content are maintained in `scripts/build.py`. After editing it, regenerate the static HTML files:
 
-```text
-portfolio/
-├── index.html                 # Redirects to the About page
-├── about/
-│   └── index.html
-├── resume/
-│   └── index.html
-├── projects/
-│   └── index.html
-├── achievements/
-│   └── index.html
-├── leadership/
-│   └── index.html
-├── contact/
-│   └── index.html
-├── assets/
-│   ├── css/
-│   │   └── style.css          # Shared design and responsive rules
-│   ├── images/
-│   │   └── README.md          # Image filenames and upload instructions
-│   └── js/
-│       ├── resources.js       # Images, videos, email and profile links
-│       └── main.js            # Shared resource and contact behavior
-└── .github/workflows/
-    └── pages.yml              # Automatic deployment
+```sh
+python scripts/build.py
 ```
 
-## Add photos, videos and links
+The site has no runtime dependencies or build service. Update the styling in `assets/css/style.css` and JavaScript enhancements in `assets/js/main.js`. Existing photos remain in `assets/images/`; use original or authorized project photos and descriptive alternative text. Publication, video and contact links are maintained at the top of the generator.
 
-1. Upload images to `assets/images/`.
-2. Open `assets/js/resources.js`.
-3. Put each image path or URL in its named field.
-4. Add video, LinkedIn, Scholar, project and email values under `links`.
-5. Commit the changes. GitHub Pages deploys automatically.
-
-Empty resource values preserve the styled placeholder, so missing images do not break the layout.
-
-## Content editing
-
-Edit each section in its matching subpage, such as `projects/index.html` or `leadership/index.html`. The sidebar and navigation markup is shared consistently across those pages. Edit colors, spacing and responsive behavior in `assets/css/style.css`.
+The site retains the original paths: `about/`, `projects/`, `resume/`, `achievements/`, `leadership/` and `contact/`. The root now serves a landing page directly and `publications/` provides the publication list. Both homepage paths work; the root is canonical. The CV page supports browser print/save as PDF.
 
 ## Local preview
 
-Preview the linked subpages through a simple local web server instead of opening the files directly. For example, run `python -m http.server 8000` in the repository and open `http://localhost:8000`. No package installation or build step is required.
+```sh
+python -m http.server 8000
+```
 
-## Hosted Preview
+Open http://localhost:8000. No installation is required.
+
+## Hosted portfolio
+
 https://rf-faisal.github.io/portfolio/
+
+GitHub Pages deploys the static HTML on changes to the main branch. Review proposed changes before merging.

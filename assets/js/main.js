@@ -1,192 +1,103 @@
-const resources = window.PORTFOLIO_RESOURCES || {};
-
-const projectVideoSlots = {
-  projectUvcPurge: "uvcVideo",
-  projectAssistiveRobot: "assistiveRobotVideo",
-  projectPhoenixRover: "phoenixRoverVideo",
-  projectMccAssistant: "mccAssistantVideo",
-  projectRemoteCloner: "remoteClonerVideo"
-};
-
-function assetUrl(src) {
-  return src.startsWith("http")
-    ? src
-    : `../${src.replace(/^\.\//, "")}`;
-}
-
-function youtubeVideoId(value) {
-  if (!value) return "";
-
-  try {
-    const url = new URL(value);
-    const host = url.hostname.replace(/^www\./, "");
-
-    if (host === "youtu.be") {
-      return url.pathname.split("/").filter(Boolean)[0] || "";
+/* Every page is useful without JavaScript. JS enhances print, copying and the existing analytics. */
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+document.querySelectorAll('.print-button').forEach(button => {
+  button.hidden = false;
+  button.addEventListener('click', () => window.print());
+});
+document.querySelectorAll('.copy-email').forEach(button => {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const status = document.querySelector('.copy-status');
+    try {
+      await navigator.clipboard.writeText(button.dataset.email);
+      if (status) status.textContent = 'Email address copied.';
+    } catch {
+      if (status) status.textContent = 'Could not copy automatically. You can select the email address above.';
     }
-
-    if (host === "youtube.com" || host === "m.youtube.com") {
-      if (url.pathname === "/watch") return url.searchParams.get("v") || "";
-
-      const parts = url.pathname.split("/").filter(Boolean);
-      if (["embed", "shorts", "live"].includes(parts[0])) return parts[1] || "";
-    }
-  } catch {
-    return "";
-  }
-
-  return "";
-}
-
-function renderImage(target, config, videoUrl = "") {
-  const videoId = youtubeVideoId(videoUrl);
-  const src = config?.src
-    ? assetUrl(config.src)
-    : videoId
-      ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-      : "";
-
-  if (!src) {
-    target.replaceChildren();
-    return;
-  }
-
-  const image = document.createElement("img");
-  image.src = src;
-  image.alt = config?.alt || "";
-  image.loading = target.dataset.imageSlot === "profile" ? "eager" : "lazy";
-
-  if (videoUrl) {
-    const link = document.createElement("a");
-    link.className = "media-video";
-    link.href = videoUrl;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.setAttribute("aria-label", `Play video: ${config?.alt || "project"}`);
-
-    const play = document.createElement("span");
-    play.className = "media-play";
-    play.setAttribute("aria-hidden", "true");
-    play.textContent = "▶";
-
-    link.append(image, play);
-    target.replaceChildren(link);
-  } else {
-    target.replaceChildren(image);
-  }
-
-  target.classList.add("has-image");
-}
-
-function applyResources(root = document) {
-  Object.entries(resources.images || {}).forEach(([slot, config]) => {
-    const target = root.querySelector(`[data-image-slot="${slot}"]`);
-    if (!target) return;
-
-    const videoSlot = projectVideoSlots[slot];
-    const videoUrl = videoSlot ? resources.links?.[videoSlot] || "" : "";
-    renderImage(target, config, videoUrl);
   });
-
-  Object.entries(resources.links || {}).forEach(([slot, url]) => {
-    if (!url) return;
-
-    const href = slot === "email" ? `mailto:${url}` : url;
-    root.querySelectorAll(`[data-link-slot="${slot}"]`).forEach((link) => {
-      link.href = href;
-
-      if (/^https?:/.test(url)) {
-        link.target = "_blank";
-        link.rel = "noreferrer";
-      }
-    });
-  });
-}
-
-function bindContactForm() {
-  const form = document.getElementById("contact-form");
-  if (!form) return;
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const contactEmail = resources.links?.email || "";
-    if (!contactEmail) {
-      alert("Add your verified email address in assets/js/resources.js first.");
-      return;
-    }
-
-    const name = document.getElementById("contact-name").value;
-    const email = document.getElementById("contact-email").value;
-    const message = document.getElementById("contact-message").value;
-    const subject = encodeURIComponent(`M Rayhan - Portfolio enquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\nReply to: ${email}`);
-
-    window.location.href =
-      `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-  });
-}
-
-const goatCounterSite = "https://rf-faisal.goatcounter.com";
-const goatCounterPath = "/portfolio";
-
-function loadVisitorAnalytics() {
-  const script = document.createElement("script");
-  script.src = "https://gc.zgo.at/count.js";
+});
+// Preserve site-level GoatCounter tracking from the existing portfolio.
+if (location.protocol === 'https:' && location.hostname === 'rf-faisal.github.io') {
+  const script = document.createElement('script');
+  script.src = 'https://gc.zgo.at/count.js';
   script.async = true;
-  script.dataset.goatcounter = `${goatCounterSite}/count`;
+  script.dataset.goatcounter = 'https://rf-faisal.goatcounter.com/count';
   script.dataset.goatcounterSettings = JSON.stringify({
-    path: goatCounterPath,
-    title: "M Rayhan Ferdous Faisal | Portfolio"
+    path: '/portfolio',
+    title: 'M Rayhan Ferdous Faisal | Portfolio'
   });
   document.head.append(script);
 }
 
-function currentWeekStart() {
-  const today = new Date();
-  const daysSinceMonday = today.getDay() === 0 ? 6 : today.getDay() - 1;
-  const monday = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate() - daysSinceMonday
-  );
-
-  const year = monday.getFullYear();
-  const month = String(monday.getMonth() + 1).padStart(2, "0");
-  const day = String(monday.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-async function renderWeeklyVisitorCount() {
-  const footer = document.querySelector(".foot");
-  if (!footer) return;
-
-  const counter = document.createElement("span");
-  counter.className = "visitor-counter";
-  counter.setAttribute("aria-live", "polite");
-
-  try {
-    const path = encodeURIComponent(goatCounterPath);
-    const weekStart = currentWeekStart();
-    const response = await fetch(
-      `${goatCounterSite}/counter/${path}.json?start=${weekStart}`
-    );
-
-    const data = await response.json();
-    if ((!response.ok && response.status !== 404) || !data.count) {
-      throw new Error("Visitor counter unavailable");
+const menu = document.querySelector('.menu');
+const sections = document.getElementById('sections');
+if (menu && sections) {
+  menu.hidden = false;
+  const showMenu = open => {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+    sections.classList.toggle('open', open);
+  };
+  menu.addEventListener('click', () => showMenu(!sections.classList.contains('open')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && sections.classList.contains('open')) {
+      showMenu(false);
+      menu.focus();
     }
-
-    counter.textContent = ``;
-    footer.append(counter);
-  } catch {
-    // Keep the footer clean if GoatCounter is blocked or temporarily unavailable.
+  });
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) showMenu(false);
+  });
+}
+const album = document.querySelector('.album');
+if (album) {
+  const choices = album.querySelector('.proofs');
+  const display = album.querySelector('.album-main');
+  choices.hidden = false;
+  for (const button of choices.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      choices.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+      button.setAttribute('aria-pressed','true');
+      display.src = button.querySelector('img').src;
+      display.alt = button.dataset.alt;
+      display.classList.toggle('group-shot', !button.matches(':first-child'));
+      album.querySelector('figcaption').textContent = button.dataset.caption;
+    });
   }
 }
-
-document.querySelector(".panel")?.classList.add("active");
-document.getElementById("year").textContent = new Date().getFullYear();
-applyResources();
-bindContactForm();
-loadVisitorAnalytics();
-renderWeeklyVisitorCount();
+const safetyDemo = document.querySelector('.safety-demo');
+if (safetyDemo) {
+  const play = safetyDemo.querySelector('.replay-safety');
+  const status = safetyDemo.querySelector('.safety-status');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let done;
+  play.hidden = false;
+  play.addEventListener('click', () => {
+    clearTimeout(done);
+    safetyDemo.classList.remove('is-playing');
+    if (!reducedMotion.matches) {
+      void safetyDemo.offsetWidth; // Restart the animation on replay.
+      safetyDemo.classList.add('is-playing');
+      status.textContent = 'Robots approaching the hazards.';
+    }
+    const finish = () => {
+      play.textContent = 'Replay demonstration';
+      status.textContent = 'The robots have stopped safely before the obstacle and stair edge.';
+    };
+    if (reducedMotion.matches) finish();
+    else done = setTimeout(finish, 2700);
+  });
+}
+const form = document.querySelector('#contact-form');
+if (form) {
+  form.hidden = false;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const values = new FormData(form);
+    const address = document.querySelector('.email-large').href;
+    const subject = encodeURIComponent('Portfolio enquiry from ' + values.get('name'));
+    const body = encodeURIComponent(values.get('message') + '\n\nReply to: ' + values.get('email'));
+    window.location.href = address + '?subject=' + subject + '&body=' + body;
+  });
+}
